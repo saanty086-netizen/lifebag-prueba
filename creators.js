@@ -13,6 +13,7 @@
   const lightbox=document.getElementById('creatorsLightbox');
   const lbImg=document.getElementById('lightboxImg');
   const lbCap=document.getElementById('lightboxCaption');
+  const lbCounter=document.getElementById('lightboxCounter');
   const lbClose=document.getElementById('lightboxClose');
   const lbPrev=document.getElementById('lightboxPrev');
   const lbNext=document.getElementById('lightboxNext');
@@ -25,7 +26,8 @@
     if(!img || !lbImg) return;
     lbImg.src=img.getAttribute('src');
     lbImg.alt=img.getAttribute('alt')||'';
-    if(lbCap) lbCap.textContent='Matias Albanes y Santino Flores · '+pad(current+1)+' / '+pad(total);
+    if(lbCounter) lbCounter.textContent=pad(current+1)+' / '+pad(total);
+    else if(lbCap) lbCap.textContent='Matias Albanes y Santino Flores · '+pad(current+1)+' / '+pad(total);
   };
   const go=idx=>{
     current=(idx+total)%total;

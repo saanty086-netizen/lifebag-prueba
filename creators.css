@@ -11,6 +11,10 @@
 .creators-info .eyebrow{font-size:10px;margin-bottom:8px;color:var(--olive)}
 .creators-info h3{font-size:22px;line-height:1.2;color:var(--forest);margin-bottom:16px}
 .creators-info h3 em{font-weight:500;color:var(--rescue)}
+.creator-link{text-decoration:none;border-bottom:1px solid #183f322e;transition:color .2s,border-color .2s}
+.creator-link:hover,.creator-link:focus-visible{color:var(--rescue);border-bottom-color:var(--rescue)}
+.lightbox-figure figcaption .creator-link{border-bottom-color:#ebeee540}
+.lightbox-figure figcaption .creator-link:hover,.lightbox-figure figcaption .creator-link:focus-visible{color:#d6d1a6;border-bottom-color:#d6d1a6}
 .creators-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .carousel-btn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--cream);color:var(--forest);transition:background .2s,border-color .2s,color .2s}
 .carousel-btn:hover{background:var(--forest);border-color:var(--forest);color:white}
