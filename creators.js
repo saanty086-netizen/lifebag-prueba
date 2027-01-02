@@ -93,6 +93,7 @@
     if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ swiped=true; go(current+(dx<0?1:-1)); }
     start();
   },{passive:true});
+  carousel.addEventListener('touchcancel',start,{passive:true});
   carousel.addEventListener('mouseenter',stop);
   carousel.addEventListener('mouseleave',start);
   carousel.addEventListener('focusin',stop);
@@ -102,7 +103,7 @@
     if(lbPrev) lbPrev.addEventListener('click',()=>switchLightbox(current-1));
     if(lbNext) lbNext.addEventListener('click',()=>switchLightbox(current+1));
     if(lbImg) lbImg.addEventListener('click',closeLightbox);
-    lightbox.addEventListener('click',e=>{ if(e.target===lightbox || e.target.classList.contains('lightbox-stage')) closeLightbox(); });
+    lightbox.addEventListener('click',e=>{ if(e.target===lightbox || e.target.classList.contains('lightbox-stage') || e.target.classList.contains('lightbox-figure')) closeLightbox(); });
     let lbX=0,lbY=0;
     lightbox.addEventListener('touchstart',e=>{ const t=e.changedTouches[0]; lbX=t.clientX; lbY=t.clientY; },{passive:true});
     lightbox.addEventListener('touchend',e=>{

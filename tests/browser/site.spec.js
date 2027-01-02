@@ -92,3 +92,23 @@ test('reserva fallida conserva datos y permite reintentar', async ({ page, setup
   await page.getByRole('button', { name: 'Reservar mi Life Bag' }).click();
   await expect(page.locator('#reservaMsg')).toContainText('quedó guardada');
 });
+test('carrusel de creadores bloquea drag/callout en imágenes y mantiene el visor ampliado', async ({ page, setup }) => {
+  await setup();
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('http://lifebag.test/');
+  const slideImgs = page.locator('.creator-slide img');
+  await expect(slideImgs).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
+    await expect(slideImgs.nth(i)).toHaveAttribute('draggable', 'false');
+    expect(await slideImgs.nth(i).evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
+  }
+  await page.locator('.creator-dot[data-slide="3"]').click();
+  await page.locator('.creator-zoom[data-slide="3"]').click();
+  const lightbox = page.locator('#creatorsLightbox');
+  await expect(lightbox).toHaveAttribute('aria-hidden', 'false');
+  await expect(page.locator('#lightboxImg')).toHaveAttribute('src', 'assets/creadores/creador-4.jpg');
+  await expect(page.locator('#lightboxImg')).toHaveAttribute('draggable', 'false');
+  expect(await page.locator('#lightboxImg').evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
+  await page.locator('.lightbox-figure').click({ position: { x: 100, y: 100 } });
+  await expect(lightbox).toHaveAttribute('aria-hidden', 'true');
+});
